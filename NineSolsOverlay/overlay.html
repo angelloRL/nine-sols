@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+/* 🔥 TRASPARENZA VERA */
+html, body {
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:transparent !important;
+}
+
+/* contenitore centrale */
+.container{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+}
+
+/* base immagini */
+img{
+    width:170px;
+    border-radius:18px;
+    border:3px solid white;
+
+    opacity:0.35;
+    filter:grayscale(100%);
+
+    transition:all 0.35s ease;
+}
+
+/* boss corrente */
+.current{
+    width:320px;
+    opacity:1;
+    filter:none;
+    box-shadow:0 0 35px red;
+    transform:scale(1.1);
+}
+
+/* boss futuri */
+.future{
+    opacity:0.7;
+    filter:none;
+}
+
+/* nascosti */
+.hidden{
+    display:none;
+}
+
+/* contatore */
+.counter{
+    position:absolute;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+
+    color:white;
+    font-size:36px;
+    font-family:Arial;
+    font-weight:bold;
+
+    text-shadow:0 0 10px black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img id="slot0">
+    <img id="slot1">
+    <img id="slot2">
+    <img id="slot3">
+    <img id="slot4">
+
+</div>
+
+<div class="counter" id="counter"></div>
+
+<script>
+
+const bosses = [
+"images/boss1.png",
+"images/boss2.png",
+"images/boss3.png",
+"images/boss4.png",
+"images/boss5.png",
+"images/boss6.png",
+"images/boss7.png",
+"images/boss8.png"
+];
+
+let current = 0;
+
+const slots = [
+document.getElementById("slot0"),
+document.getElementById("slot1"),
+document.getElementById("slot2"),
+document.getElementById("slot3"),
+document.getElementById("slot4")
+];
+
+const counter = document.getElementById("counter");
+
+function setSlot(slot, index, type){
+
+    if(index < 0 || index >= bosses.length){
+        slot.className = "hidden";
+        return;
+    }
+
+    slot.src = bosses[index];
+    slot.className = type;
+}
+
+function update(){
+
+    setSlot(slots[0], current-2, "");
+    setSlot(slots[1], current-1, "");
+    setSlot(slots[2], current, "current");
+    setSlot(slots[3], current+1, "future");
+    setSlot(slots[4], current+2, "future");
+
+    counter.innerText = (current+1) + " / " + bosses.length;
+}
+
+update();
+
+/* controlli tastiera */
+document.addEventListener("keydown",(e)=>{
+
+    if(e.key === "ArrowRight"){
+        if(current < bosses.length-1){
+            current++;
+            update();
+        }
+    }
+
+    if(e.key === "ArrowLeft"){
+        if(current > 0){
+            current--;
+            update();
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
